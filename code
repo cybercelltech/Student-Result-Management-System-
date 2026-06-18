@@ -1,0 +1,20 @@
+num_students = int(input("How many students do you want to enter? "))
+
+results = {}
+
+for i in range(num_students):
+    name = input("Enter name of student {i+1}: ")
+    mark = int(input("Enter marks for {name}: "))
+    results[name] = mark
+ 
+marks = list(results.values())
+average = sum(marks) / len(marks)
+topper = max(results, key=results.get)
+
+
+grades = [f"{n}: {'A' if m >= 90 else 'B' if m >= 80 else 'C' if m >= 70 else 'F'}" for n, m in results.items()]
+
+#
+print(f"\nAverage Mark: {average:.2f}")
+print(f"Topper: {topper}")
+print("Grades:", grades)
